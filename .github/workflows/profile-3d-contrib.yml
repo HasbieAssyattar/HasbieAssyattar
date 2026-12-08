@@ -1,0 +1,39 @@
+# GitHub Actions Workflow untuk Grafik Kontribusi 3D (yoshi389111/github-profile-3d-contrib)
+#
+# Cara pakai:
+# 1. Pastikan kamu punya repository profil GitHub bernama: HasbieAssyattar/HasbieAssyattar
+# 2. Salin file ini ke dalam repository tersebut pada path:
+#    .github/workflows/profile-3d-contrib.yml
+# 3. Push ke GitHub, lalu buka tab Actions -> pilih "GitHub-Profile-3D-Contrib" -> klik "Run workflow".
+# 4. Setelah selesai, file profile-3d-contrib/profile-green.svg dan profile-night-green.svg
+#    akan otomatis muncul dan langsung terbaca oleh website portofoliomu.
+
+name: GitHub-Profile-3D-Contrib
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-3d-contrib
+    steps:
+      - uses: actions/checkout@v4
+      - uses: yoshi389111/github-profile-3d-contrib@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: HasbieAssyattar
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A .
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update 3d contribution graphs"
+            git push
+          fi
